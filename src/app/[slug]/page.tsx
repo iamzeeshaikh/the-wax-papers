@@ -669,7 +669,7 @@ export default async function ProductPage({ params }: Props) {
 
       {/* ── 11. FINAL CTA ── */}
       <CTASection
-        heading={`Order Custom ${product.title} Today`}
+        heading={`Order ${/^custom\b/i.test(product.title) ? product.title : `Custom ${product.title}`} Today`}
         subtext="Send us your size, quantity, and artwork — we respond with a quote within 24 hours. UK-based, food-safe, and ready to print."
       />
     </>

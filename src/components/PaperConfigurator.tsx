@@ -234,9 +234,11 @@ export default function PaperConfigurator({ productName }: { productName: string
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center mb-10">
           <span className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: "var(--color-gold-text)" }}>
-            Interactive Configurator
+            Build your order
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold mt-3">Build Your {productName} Spec</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold mt-3">
+            Design Your {/^custom\b/i.test(productName) ? productName : `Custom ${productName}`}
+          </h2>
           <p className="mt-4 max-w-2xl mx-auto" style={{ color: "var(--color-text-muted)" }}>
             Pick your size, material, printing and quantity to see an instant price estimate, then
             send the spec straight to our production team.

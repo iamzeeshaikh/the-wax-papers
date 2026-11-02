@@ -1,4 +1,5 @@
 import { withExtras, plainText } from "@/lib/page-faqs";
+import PaperConfigurator from "@/components/PaperConfigurator";
 import FaqAnswer from "@/components/FaqAnswer";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -355,6 +356,7 @@ export default function HomePage() {
                     alt={img.alt}
                     width={300}
                     height={280}
+                    sizes="(min-width: 1024px) 300px, 1px"
                     className="w-full h-48 object-cover"
                     priority={i < 2}
                   />
@@ -521,6 +523,59 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── WAX PAPER PRINTING ── */}
+      <section id="wax-paper-printing" className="py-20" style={{ backgroundColor: "var(--color-cream-light)" }}>
+        <div className="container-narrow">
+          <span className="badge mb-4">Wax Paper Printing</span>
+          <h2 className="section-title mb-4">How Our Wax Paper Printing Works</h2>
+          <p className="mb-4" style={{ color: "var(--color-text-muted)" }}>
+            Wax paper printing looks simple on a finished burger wrap, but the result is set by three choices made before anything reaches the press. The number of ink colours, the paper underneath and the way your design repeats across the sheet all change how sharp the logo looks and what each sheet costs.
+          </p>
+          <p className="mb-8" style={{ color: "var(--color-text-muted)" }}>
+            Most of our customers start with one or two colours and move to full colour once they know how the paper performs on their counter. The table below shows which print route suits which kind of artwork.
+          </p>
+          <div className="overflow-x-auto rounded-xl bg-white mb-10" style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.07)" }}>
+            <table className="w-full text-sm text-left">
+              <thead>
+                <tr style={{ backgroundColor: "var(--color-cream)" }}>
+                  <th className="px-4 py-3 font-semibold">Print route</th>
+                  <th className="px-4 py-3 font-semibold">Best for</th>
+                  <th className="px-4 py-3 font-semibold">Artwork to send</th>
+                </tr>
+              </thead>
+              <tbody style={{ color: "var(--color-text-muted)" }}>
+                <tr className="border-t"><td className="px-4 py-3 font-medium" style={{ color: "var(--color-charcoal)" }}>1 colour</td><td className="px-4 py-3">A logo or wordmark in a single brand shade</td><td className="px-4 py-3">Vector file in AI, EPS or PDF</td></tr>
+                <tr className="border-t"><td className="px-4 py-3 font-medium" style={{ color: "var(--color-charcoal)" }}>2 colours</td><td className="px-4 py-3">A logo with one accent shade or a simple pattern</td><td className="px-4 py-3">Vector file with both inks named</td></tr>
+                <tr className="border-t"><td className="px-4 py-3 font-medium" style={{ color: "var(--color-charcoal)" }}>PMS match</td><td className="px-4 py-3">Brands that need one exact Pantone shade</td><td className="px-4 py-3">The Pantone reference for each ink</td></tr>
+                <tr className="border-t"><td className="px-4 py-3 font-medium" style={{ color: "var(--color-charcoal)" }}>Full colour CMYK</td><td className="px-4 py-3">Photography, illustration and gradients</td><td className="px-4 py-3">PDF or PNG at 300 dpi or more</td></tr>
+                <tr className="border-t"><td className="px-4 py-3 font-medium" style={{ color: "var(--color-charcoal)" }}>Both sides</td><td className="px-4 py-3">Wraps folded so the inside face shows</td><td className="px-4 py-3">A separate file for each face</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 className="text-xl font-bold mb-4">From artwork to printed sheets</h3>
+          <ol className="list-decimal pl-6 space-y-2 mb-8" style={{ color: "var(--color-text-muted)" }}>
+            <li>Tell us the paper, the sheet size or roll format and the quantity. Printed runs start from 500 sheets.</li>
+            <li>Send your artwork as a PDF, AI, EPS or high-resolution PNG at 300 dpi.</li>
+            <li>We lay the design out across the sheet and send you a free digital proof.</li>
+            <li>Approve the proof. Nothing goes to print on food-safe paper before you do.</li>
+            <li>Standard orders are dispatched within 7 to 10 working days of approval, to anywhere in England, Scotland and Wales.</li>
+          </ol>
+          <h3 className="text-xl font-bold mb-4">Small details that keep a print crisp</h3>
+          <ul className="list-disc pl-6 space-y-2 mb-6" style={{ color: "var(--color-text-muted)" }}>
+            <li>Ink sits slightly softer on uncoated greaseproof than on waxed sheets, so avoid hairline strokes and very small text.</li>
+            <li>Brown kraft darkens every colour printed on it, which is why bold, dark inks read best on natural paper.</li>
+            <li>A repeating pattern keeps your brand visible after the sheet is folded around a sandwich, where one central logo can disappear into a crease.</li>
+            <li>Leave a little space around the logo inside each repeat so it never looks cramped once the sheet is cut.</li>
+          </ul>
+          <p style={{ color: "var(--color-text-muted)" }}>
+            If you already know the look you want, our page on <Link href="/custom-printed-wax-paper" className="underline" style={{ color: "var(--color-gold-text)" }}>custom printed wax paper sheets</Link> covers sizes and finishes in more detail.
+          </p>
+        </div>
+      </section>
+
+      {/* ── DESIGN YOUR CUSTOM WAX PAPER ── */}
+      <PaperConfigurator productName="Custom Wax Paper" />
 
       {/* ── INDUSTRIES ── */}
       <section
