@@ -25,7 +25,7 @@ export default function CheckoutPage() {
             Checkout
           </h1>
           <p className="mb-8 max-w-2xl" style={{ color: "var(--color-text-muted)" }}>
-            Every sheet is {UNIT_PRICE_TEXT}, in runs of {PACK_QTY}, delivered to any UK address. Nothing is printed or paid before
+            Every sheet is {UNIT_PRICE_TEXT}, in runs of {PACK_QTY}, with free delivery to any UK address. Nothing is printed or paid before
             you approve a free digital proof.
           </p>
           <CheckoutForm catalog={catalog()} />

@@ -6,7 +6,7 @@
  * Every value is already published on the site: the per-sheet "from" price in
  * constants.ts (the same figure as the Product Offer), the 250-sheet minimum
  * from the product specifications, 7–10 working days from artwork approval,
- * delivery to UK addresses (terms §6), prices in GBP excluding VAT (terms §4)
+ * free delivery to UK addresses (owner, 2026-11-05; terms §6), prices in GBP excluding VAT (terms §4)
  * and defects reported within 7 days of delivery (terms §7). Payment is a
  * PayPal invoice or a bank transfer invoice sent after the free digital proof
  * is approved; no card is taken on the site and there is no cash on delivery.

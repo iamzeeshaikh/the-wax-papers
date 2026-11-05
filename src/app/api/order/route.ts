@@ -131,11 +131,11 @@ export async function POST(req: NextRequest) {
   const td = 'style="padding:7px 12px;border-bottom:1px solid #e8dcc8;font-family:Arial,sans-serif;font-size:14px"';
   const itemHtml = `<table style="border-collapse:collapse;max-width:760px">${lines
     .map((l) => `<tr><td ${td}><a href="${l.url}">${esc(l.name)}</a></td><td ${td}>${l.qty.toLocaleString("en-GB")} sheets</td><td ${td} align="right">${money(l.total)}</td></tr>`)
-    .join("")}<tr><td ${td}>Delivery</td><td ${td}></td><td ${td} align="right">UK address, confirmed on the invoice</td></tr><tr><th align="left" ${td}>Total (excl. VAT)</th><td ${td}></td><th ${td} align="right">${money(total)}</th></tr></table>`;
+    .join("")}<tr><td ${td}>Delivery</td><td ${td}></td><td ${td} align="right">Free (UK address)</td></tr><tr><th align="left" ${td}>Total (excl. VAT)</th><td ${td}></td><th ${td} align="right">${money(total)}</th></tr></table>`;
 
   const officeText = [
     `PAYMENT: ${payLine}`, spamLine, `Order ${ref}`, "", itemText,
-    `Total: ${money(total)} (excl. VAT) for ${sheets.toLocaleString("en-GB")} sheets at ${money(UNIT_PRICE)} per sheet; delivery to be confirmed on the invoice`, "",
+    `Total: ${money(total)} (excl. VAT) for ${sheets.toLocaleString("en-GB")} sheets at ${money(UNIT_PRICE)} per sheet; UK delivery free`, "",
     `Name: ${v.name}`, v.company ? `Business: ${v.company}` : "", `Email: ${v.email}`, `Phone: ${v.phone}`, "", "Deliver to:", address, "",
     v.notes ? `Notes: ${v.notes}` : "", fileNote, attachments.length ? `Attached: ${attachments.map((a) => a.filename).join(", ")}` : "No artwork attached.",
     v.sourceUrl ? `Submitted from: ${v.sourceUrl}` : "", `Received: ${new Date().toISOString().replace("T", " ").slice(0, 19)} UTC`, `Site: ${SITE_DOMAIN}`,
@@ -157,7 +157,7 @@ ${fileNote ? `<p style="color:#8a1c1c">${esc(fileNote)}</p>` : ""}
     `Production takes ${HANDLING_DAYS[0]} to ${HANDLING_DAYS[1]} working days from approval, then your order is dispatched to your UK address.`,
   ];
   const buyerText = [
-    `Hi ${v.name},`, "", `Thank you for your order ${ref} with ${SITE_NAME}.`, "", itemText, "Delivery: UK address, confirmed on your invoice",
+    `Hi ${v.name},`, "", `Thank you for your order ${ref} with ${SITE_NAME}.`, "", itemText, "Delivery: free to your UK address",
     `Total: ${money(total)} (excl. VAT)`, `Payment: ${method.name}`, "", "What happens next:", ...steps.map((s, i) => `${i + 1}. ${s}`), "",
     "Deliver to:", address, "", `Questions? Call ${SITE_PHONE} or reply to this email and quote your order number.`, `${SITE_NAME} UK`, SITE_URL,
   ].join("\n");

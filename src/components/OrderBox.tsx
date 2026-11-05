@@ -43,7 +43,7 @@ export default function OrderBox({ slug, title }: { slug: string; title: string 
       <p className="order-box__from"><strong>Starting from {UNIT_PRICE_TEXT} per sheet</strong></p>
       <p className="order-box__note">
         Plain or printed with your artwork. Order in runs of {PACK_QTY} sheets, up to {MAX_QTY.toLocaleString("en-GB")} per paper online.
-        Delivered to any UK address.
+        Free delivery to any UK address.
       </p>
       <form method="get" action="/checkout" onSubmit={submit} data-order-box data-slug={slug} data-unit={UNIT_PRICE} aria-labelledby={`order-${slug}-heading`}>
         <input type="hidden" name="add" value={slug} />

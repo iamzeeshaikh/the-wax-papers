@@ -184,7 +184,7 @@ export default function CheckoutForm({ catalog }: Props) {
           </table>
           <table className="osum">
             <tbody>
-              <tr><td>Delivery</td><td className="r">UK address, confirmed on your invoice</td></tr>
+              <tr><td>Delivery</td><td className="r">Free</td></tr>
               <tr><th scope="row">Total</th><td className="r" data-grand>{money(totals.total)}</td></tr>
             </tbody>
           </table>

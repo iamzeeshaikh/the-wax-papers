@@ -215,6 +215,8 @@ export default async function ProductPage({ params }: Props) {
       seller: { "@type": "Organization", name: "The Wax Papers" },
       shippingDetails: {
         "@type": "OfferShippingDetails",
+        // UK delivery is free (owner, 2026-11-05); /api/order adds no delivery charge.
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "GBP" },
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" },
         deliveryTime: {
           "@type": "ShippingDeliveryTime",
