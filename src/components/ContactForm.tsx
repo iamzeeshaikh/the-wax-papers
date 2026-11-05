@@ -1,5 +1,7 @@
 "use client";
 
+import FormSeals from "./FormSeals";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -80,6 +82,7 @@ export default function ContactForm() {
       <button type="submit" disabled={loading} className="btn-primary w-full justify-center">
         {loading ? "Sending…" : "Send Message"}
       </button>
+      <FormSeals compact />
     </form>
   );
 }

@@ -11,6 +11,7 @@ import CTASection from "@/components/CTASection";
 import ProductLeadForm from "@/components/ProductLeadForm";
 import ProductGallery from "@/components/ProductGallery";
 import PaperConfigurator from "@/components/PaperConfigurator";
+import OrderBox from "@/components/OrderBox";
 import {
   SITE_URL,
   FROM_PRICE_SCHEMA,
@@ -321,6 +322,9 @@ export default async function ProductPage({ params }: Props) {
                 {FROM_PRICE_BASIS}. Your price depends on size, material, printing and quantity — we send a full quote within 24 hours.
               </p>
             </div>
+
+            {/* Order box: Add to order → /checkout/. Same price constant as the Offer above. */}
+            <OrderBox slug={slug} title={product.title} />
 
             {/* Buttons */}
             <div className="flex flex-wrap gap-3 mb-7">

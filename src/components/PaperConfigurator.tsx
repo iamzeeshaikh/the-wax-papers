@@ -1,5 +1,7 @@
 "use client";
 
+import FormSeals from "./FormSeals";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -541,6 +543,7 @@ export default function PaperConfigurator({ productName }: { productName: string
             <a href="tel:+447458651107" className="btn-secondary w-full justify-center mt-3 !py-3">
               Talk to a Packaging Expert
             </a>
+            <FormSeals compact />
           </aside>
         </form>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import FormSeals from "./FormSeals";
+
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -229,6 +231,7 @@ export default function QuoteForm() {
       >
         {loading ? "Sending…" : "Submit Quote Request"}
       </button>
+      <FormSeals />
 
       <p className="text-xs text-center mt-4" style={{ color: "var(--color-text-muted)" }}>
         We respond within 24 hours · No obligation · UK-based team

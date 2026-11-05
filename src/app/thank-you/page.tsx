@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const steps = [
   "We review your size, material and quantity.",
-  "You get a written price with printing and finishing options.",
+  "You get a price with printing and finishing options.",
   "We send a free digital proof before anything prints.",
 ];
 

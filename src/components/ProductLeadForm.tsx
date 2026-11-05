@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import FormSeals from "./FormSeals";
 
 interface Props {
   productName: string;
@@ -168,6 +169,7 @@ export default function ProductLeadForm({ productName }: Props) {
       <p className="text-xs text-center mt-3" style={{ color: "var(--color-text-muted)" }}>
         No obligation · Response within 24 hours · UK-based team
       </p>
+      <FormSeals compact />
     </form>
   );
 }
