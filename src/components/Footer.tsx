@@ -68,6 +68,9 @@ export default function Footer() {
               <p>
                 <a href={`mailto:${SITE_EMAIL}`} className="footer-link">{SITE_EMAIL}</a>
               </p>
+              <p>
+                <a href="https://www.trustpilot.com/review/thewaxpapers.co.uk" target="_blank" rel="noopener" className="footer-link">Review us on Trustpilot</a>
+              </p>
             </address>
           </div>
 
