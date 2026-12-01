@@ -32,6 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// Inline markdown shared by paragraphs, list items and table cells: **bold** and [text](url).
+// Links to another site open in a new tab with rel="noopener".
+function inline(text: string) {
+  return text
+    .replace(/&(?!#?\w+;)/g, "&amp;")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
+      `<a href="${href}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""} style="color:var(--color-gold);text-decoration:underline">${label}</a>`);
+}
+
 function renderContent(content: string) {
   const lines = content.trim().split("\n");
   const elements: React.ReactNode[] = [];
@@ -73,7 +83,7 @@ function renderContent(content: string) {
             <thead style={{ backgroundColor: "var(--color-cream-light)" }}>
               <tr>
                 {headers.map((h, hi) => (
-                  <th key={hi} className="px-4 py-3 text-left font-semibold" style={{ color: "var(--color-charcoal)" }}>{h.trim()}</th>
+                  <th key={hi} className="px-4 py-3 text-left font-semibold" style={{ color: "var(--color-charcoal)" }} dangerouslySetInnerHTML={{ __html: inline(h.trim()) }} />
                 ))}
               </tr>
             </thead>
@@ -81,7 +91,7 @@ function renderContent(content: string) {
               {rows.map((row, ri) => (
                 <tr key={ri} style={{ borderTop: "1px solid var(--color-paper)" }}>
                   {row.map((cell, ci) => (
-                    <td key={ci} className="px-4 py-3" style={{ color: "var(--color-text-muted)" }}>{cell.trim()}</td>
+                    <td key={ci} className="px-4 py-3" style={{ color: "var(--color-text-muted)" }} dangerouslySetInnerHTML={{ __html: inline(cell.trim()) }} />
                   ))}
                 </tr>
               ))}
@@ -103,7 +113,7 @@ function renderContent(content: string) {
               <svg className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--color-gold-text)" }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span dangerouslySetInnerHTML={{ __html: item.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--color-gold);text-decoration:underline">$1</a>') }} />
+              <span dangerouslySetInnerHTML={{ __html: inline(item) }} />
             </li>
           ))}
         </ul>
@@ -120,16 +130,14 @@ function renderContent(content: string) {
           {items.map((item, ii) => (
             <li key={ii} className="flex gap-3 text-sm items-start" style={{ color: "var(--color-text)" }}>
               <span className="w-6 h-6 rounded-full text-white text-xs flex items-center justify-center shrink-0 font-bold mt-0.5" style={{ backgroundColor: "var(--color-gold)" }}>{ii + 1}</span>
-              <span dangerouslySetInnerHTML={{ __html: item.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--color-gold);text-decoration:underline">$1</a>') }} />
+              <span dangerouslySetInnerHTML={{ __html: inline(item) }} />
             </li>
           ))}
         </ol>
       );
       continue;
     } else if (line.length > 0) {
-      const html = line
-        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color:var(--color-gold);text-decoration:underline">$1</a>');
+      const html = inline(line);
       elements.push(
         <p key={key++} className="my-3 leading-relaxed text-sm" style={{ color: "var(--color-text)" }}
           dangerouslySetInnerHTML={{ __html: html }}
@@ -179,7 +187,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="overflow-hidden rounded-2xl mb-8">
               <Image src={post.image} alt={post.imageAlt} width={800} height={450} className="w-full h-72 object-cover" priority />
             </div>
-            <div>{renderContent(post.content)}</div>
+            <div className="post-body">{renderContent(post.content)}</div>
           </article>
 
           {/* Sidebar */}
@@ -242,7 +250,7 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
       )}
 
-      <ExtraFaqSection route={`/blog/${slug}`} />
+      <ExtraFaqSection route={`/blog/${slug}`} faqs={post.faqs} />
       <CTASection />
     </>
   );

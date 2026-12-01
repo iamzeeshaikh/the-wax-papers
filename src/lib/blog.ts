@@ -9,9 +9,26 @@ export interface BlogPost {
   image: string;
   imageAlt: string;
   content: string;
+  /** New posts carry their own FAQs (10+): the visible block and the page's FAQPage node are built from this. */
+  faqs?: { q: string; a: string }[];
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace NodeJS {
+    interface Require {
+      context(dir: string, deep: boolean, filter: RegExp): { keys(): string[]; (id: string): { post: BlogPost } };
+    }
+  }
+}
+
+// Every src/data/posts/<slug>.ts exports `post`; the bundler collects them at build time.
+const postFiles = require.context("../data/posts", false, /\.ts$/);
+const NEW_POSTS: BlogPost[] = Array.from(new Set(postFiles.keys().map((k) => k.replace(/^.*\//, ""))))
+  .map((f) => postFiles("./" + f).post)
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+const ORIGINAL_POSTS: BlogPost[] = [
   {
     slug: "what-is-custom-wax-paper-used-for",
     metaTitle: "What Is Custom Wax Paper Used For",
@@ -503,6 +520,9 @@ Yes. We maintain production specs for wholesale accounts and can schedule regula
     `,
   },
 ];
+
+/** Newest file-based posts first, then the original six in their original order. */
+export const BLOG_POSTS: BlogPost[] = [...NEW_POSTS, ...ORIGINAL_POSTS];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);

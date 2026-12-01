@@ -1,9 +1,10 @@
 import FaqAnswer from "@/components/FaqAnswer";
-import { extraFaqs, extraHeading, faqPageSchema } from "@/lib/page-faqs";
+import { extraFaqs, extraHeading, faqPageSchema, type Faq } from "@/lib/page-faqs";
 
 /** A FAQ block plus its FAQPage node, for pages that had no FAQs of their own. */
-export default function ExtraFaqSection({ route }: { route: string }) {
-  const faqs = extraFaqs(route);
+export default function ExtraFaqSection({ route, faqs: own }: { route: string; faqs?: Faq[] }) {
+  // A page that passes its own FAQs (file-based blog posts) uses those instead of the keyed extras.
+  const faqs = own?.length ? own : extraFaqs(route);
   if (!faqs.length) return null;
   return (
     <section className="py-12" style={{ backgroundColor: "var(--color-cream)" }}>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import { NAV_PRODUCTS, SITE_URL } from "@/lib/constants";
+import { BLOG_POSTS as ALL_POSTS } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Sitemap",
@@ -20,13 +21,19 @@ const MAIN_PAGES = [
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];
 
-const BLOG_POSTS = [
+const ORIGINAL_BLOG_LINKS = [
   { label: "What Is Custom Wax Paper Used For", href: "/blog/what-is-custom-wax-paper-used-for" },
   { label: "Wax Paper vs Greaseproof Paper", href: "/blog/wax-paper-vs-greaseproof-paper" },
   { label: "Best Food Wrapping Paper for Cafes and Takeaways", href: "/blog/best-food-wrapping-paper-for-cafes-and-takeaways" },
   { label: "How Printed Wax Paper Helps Brands", href: "/blog/how-printed-wax-paper-helps-food-brands" },
   { label: "Burger Wrapping Paper Ideas UK", href: "/blog/burger-wrapping-paper-ideas-for-uk-restaurants" },
   { label: "Wholesale Wax Paper Buying Guide", href: "/blog/wholesale-wax-paper-buying-guide" },
+];
+
+// Posts added as files in src/data/posts are listed automatically, after the original six.
+const BLOG_POSTS = [
+  ...ORIGINAL_BLOG_LINKS,
+  ...ALL_POSTS.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })).filter((l) => !ORIGINAL_BLOG_LINKS.some((o) => o.href === l.href)),
 ];
 
 function Section({ title, links }: { title: string; links: { label: string; href: string }[] }) {
