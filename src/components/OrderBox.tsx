@@ -10,7 +10,7 @@ import { useState } from "react";
 import Link from "next/link";
 import FormSeals from "./FormSeals";
 import {
-  UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, QUANTITIES, PAYMENT_LINE, HANDLING_DAYS, DEFECT_DAYS,
+  UNIT_PRICE, UNIT_PRICE_TEXT, PACK_QTY, MAX_QTY, QUANTITIES, PAYMENT_LINE, HANDLING_DAYS, TRANSIT_DAYS, DEFECT_DAYS,
 } from "@/lib/order";
 
 export const CART_KEY = "twpuk-cart";
@@ -61,13 +61,13 @@ export default function OrderBox({ slug, title }: { slug: string; title: string 
           <li>Add the papers you need, then check out with your UK delivery address.</li>
           <li>We email a free digital proof within 24 hours. Nothing prints before you approve it.</li>
           <li>{PAYMENT_LINE}</li>
-          <li>Production takes {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} working days from artwork approval, then your order is dispatched to your UK address.</li>
+          <li>Production takes {HANDLING_DAYS[0]} to {HANDLING_DAYS[1]} working days from artwork approval, then your order is dispatched free by tracked courier to your UK address.</li>
         </ol>
         <FormSeals compact />
         <p className="order-box__links">
-          Delivery is to the UK address you give at checkout and production times are in our{" "}
-          <Link href="/terms-and-conditions">delivery terms</Link>. Defective or misprinted paper reported within {DEFECT_DAYS} days of delivery is replaced under our{" "}
-          <Link href="/terms-and-conditions">returns terms</Link>. More than {MAX_QTY.toLocaleString("en-GB")} sheets, rolls, or a size we have not listed?{" "}
+          Free tracked delivery to the UK address you give at checkout, {TRANSIT_DAYS[0]}–{TRANSIT_DAYS[1]} working days after dispatch; full details in our{" "}
+          <Link href="/shipping-policy">shipping policy</Link>. Defective or misprinted paper reported within {DEFECT_DAYS} days of delivery is replaced under our{" "}
+          <Link href="/returns-policy">returns policy</Link>. More than {MAX_QTY.toLocaleString("en-GB")} sheets, rolls, or a size we have not listed?{" "}
           <Link href="/get-quote">Send a quote request</Link>.
         </p>
       </form>

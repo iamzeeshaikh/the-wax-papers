@@ -42,6 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/sitemap-page`, priority: 0.4 },
     { url: `${BASE}/privacy-policy`, priority: 0.3 },
     { url: `${BASE}/terms-and-conditions`, priority: 0.3 },
+    { url: `${BASE}/shipping-policy`, priority: 0.3 },
+    { url: `${BASE}/returns-policy`, priority: 0.3 },
   ].map((p) => ({
     ...p,
     lastModified: LASTMOD,

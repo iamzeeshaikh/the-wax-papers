@@ -37,7 +37,11 @@ export const normalizeQty = (raw: unknown) => {
 export const lineTotal = (qty: number) => Math.round(qty * UNIT_PRICE * 100) / 100;
 
 export const HANDLING_DAYS: [number, number] = [7, 10]; // working days from artwork approval
-export const DEFECT_DAYS = 7;
+/** Courier transit after dispatch, working days (sister-site default, /shipping-policy). */
+export const TRANSIT_DAYS: [number, number] = [2, 3];
+export const DEFECT_DAYS = 7; // terms §7: defect claims within 7 days of delivery
+/** Replacement dispatched or refund issued within this many working days of an accepted claim (/returns-policy). */
+export const REMEDY_DAYS = 10;
 
 export type ShipCountry = { code: "GB"; name: string };
 export const SHIP_COUNTRIES: ShipCountry[] = [{ code: "GB", name: "United Kingdom" }];

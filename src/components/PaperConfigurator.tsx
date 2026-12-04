@@ -1,8 +1,9 @@
 "use client";
 
 import FormSeals from "./FormSeals";
+import { FROM_PRICE_DISPLAY } from "@/lib/constants";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface Option {
@@ -63,19 +64,8 @@ const ADDONS: Option[] = [
 const ASSURANCES = [
   "Free artwork & print setup",
   "Food-safe, UK-compliant materials",
-  "Low minimums from 500 sheets",
+  "Low minimums from 250 sheets",
   "UK-wide delivery",
-];
-
-const QTY_SCALE: Array<[number, number]> = [
-  [50000, 0.78],
-  [25000, 0.86],
-  [10000, 1.0],
-  [5000, 1.18],
-  [2500, 1.42],
-  [1000, 1.75],
-  [500, 2.2],
-  [1, 2.8],
 ];
 
 function labelsOf(options: Option[], ids: string[]) {
@@ -83,13 +73,9 @@ function labelsOf(options: Option[], ids: string[]) {
   return labels.length ? labels.join(", ") : "";
 }
 
-function priceOf(options: Option[], ids: string[]) {
-  return ids.reduce((total, id) => total + (options.find((o) => o.id === id)?.price ?? 0), 0);
-}
-
 /**
- * Step-by-step spec builder for wax paper orders: it prices the selection
- * live and submits the whole spec (plus artwork) to the quote inbox.
+ * Step-by-step spec builder for wax paper orders: it shows the same
+ * "Starting from" price as the order box (no second price story) and submits the whole spec (plus artwork) to the quote inbox.
  */
 export default function PaperConfigurator({ productName }: { productName: string }) {
   const router = useRouter();
@@ -127,15 +113,6 @@ export default function PaperConfigurator({ productName }: { productName: string
   function toggle(list: string[], setList: (next: string[]) => void, value: string) {
     setList(list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
   }
-
-  const estimate = useMemo(() => {
-    if (!material || !effectiveQuantity) return null;
-    const base = MATERIALS.find((option) => option.id === material)?.price ?? 0.09;
-    const scale = QTY_SCALE.find(([threshold]) => effectiveQuantity >= threshold)?.[1] ?? 2.8;
-    const extras = priceOf(PRINTING, printing) + priceOf(FINISHES, finishes) + priceOf(ADDONS, addOns);
-    const total = (base + extras) * scale * effectiveQuantity;
-    return { low: Math.round(total * 0.88), high: Math.round(total * 1.14) };
-  }, [material, effectiveQuantity, printing, finishes, addOns]);
 
   const sizeLabel =
     size === "custom"
@@ -180,9 +157,6 @@ export default function PaperConfigurator({ productName }: { productName: string
       `Finishes: ${labelsOf(FINISHES, finishes) || "None"}`,
       `Add-ons: ${labelsOf(ADDONS, addOns) || "None"}`,
       `Design support: ${designHelp ? "Yes" : "No"}`,
-      estimate
-        ? `Estimated budget: £${estimate.low.toLocaleString()} – £${estimate.high.toLocaleString()}`
-        : "Estimated budget: pending review",
       String(form.get("message") || "").trim(),
     ]
       .filter(Boolean)
@@ -207,7 +181,7 @@ export default function PaperConfigurator({ productName }: { productName: string
 
   if (submitted) {
     return (
-      <section id="configurator" className="py-14 scroll-mt-24" style={{ backgroundColor: "var(--color-cream-light)" }}>
+      <section id="design-your-paper" className="py-14 scroll-mt-24" style={{ backgroundColor: "var(--color-cream-light)" }}>
         <div className="max-w-2xl mx-auto px-4 text-center">
           <div
             className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
@@ -228,7 +202,7 @@ export default function PaperConfigurator({ productName }: { productName: string
 
   return (
     <section
-      id="configurator"
+      id="design-your-paper"
       ref={sectionRef}
       className="py-14 scroll-mt-24"
       style={{ backgroundColor: "var(--color-cream-light)" }}
@@ -242,8 +216,8 @@ export default function PaperConfigurator({ productName }: { productName: string
             Design Your {/^custom\b/i.test(productName) ? productName : `Custom ${productName}`}
           </h2>
           <p className="mt-4 max-w-2xl mx-auto" style={{ color: "var(--color-text-muted)" }}>
-            Pick your size, material, printing and quantity to see an instant price estimate, then
-            send the spec straight to our production team.
+            Pick your size, material, printing and quantity, then send the spec straight to our
+            production team for a custom quote within 24 hours.
           </p>
         </div>
 
@@ -506,16 +480,13 @@ export default function PaperConfigurator({ productName }: { productName: string
 
               <div className="m-6 px-5 py-5 rounded-xl text-center" style={{ backgroundColor: "var(--color-brown-dark)" }}>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  Estimated Price Range
+                  Price
                 </p>
                 <p className="mt-2 text-2xl font-bold" style={{ fontFamily: "var(--font-heading)", color: "var(--color-gold-light)" }}>
-                  {estimate
-                    ? `£${estimate.low.toLocaleString()} – £${estimate.high.toLocaleString()}`
-                    : "Select material & quantity"}
+                  {`Starting from ${FROM_PRICE_DISPLAY} per sheet`}
                 </p>
                 <p className="mt-2 text-xs" style={{ color: "rgba(255,255,255,0.6)" }}>
-                  Indicative only — final pricing is confirmed once our team reviews your artwork
-                  and specification.
+                  We price your exact size, material and print in a custom quote within 24 hours.
                 </p>
               </div>
 

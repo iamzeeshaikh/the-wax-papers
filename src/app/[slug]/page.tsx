@@ -12,6 +12,7 @@ import ProductLeadForm from "@/components/ProductLeadForm";
 import ProductGallery from "@/components/ProductGallery";
 import PaperConfigurator from "@/components/PaperConfigurator";
 import OrderBox from "@/components/OrderBox";
+import { HANDLING_DAYS, TRANSIT_DAYS } from "@/lib/order";
 import {
   SITE_URL,
   FROM_PRICE_SCHEMA,
@@ -220,15 +221,18 @@ export default async function ProductPage({ params }: Props) {
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "GB" },
         deliveryTime: {
           "@type": "ShippingDeliveryTime",
-          // "7–10 Day Dispatch" / "7–10 working day turnaround" is the only
-          // delivery timing the site publishes, so only handlingTime is declared.
-          handlingTime: { "@type": "QuantitativeValue", minValue: 7, maxValue: 10, unitCode: "DAY" },
+          // Same figures as /shipping-policy and the Merchant feed (src/lib/order.ts).
+          handlingTime: { "@type": "QuantitativeValue", minValue: HANDLING_DAYS[0], maxValue: HANDLING_DAYS[1], unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: TRANSIT_DAYS[0], maxValue: TRANSIT_DAYS[1], unitCode: "DAY" },
         },
       },
+      // Made to order: no change-of-mind returns; defects are replaced or
+      // refunded per /returns-policy (claims within DEFECT_DAYS of delivery).
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "GB",
         returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+        merchantReturnLink: `${SITE_URL}/returns-policy`,
       },
     },
   };
@@ -314,14 +318,14 @@ export default async function ProductPage({ params }: Props) {
                   {/* One string, not "From {price}": React splits an
                       interpolated child into separate text nodes, and a naive
                       scraper then reads the price away from its "From". */}
-                  {`From ${FROM_PRICE_DISPLAY}`}
+                  {`Starting from ${FROM_PRICE_DISPLAY}`}
                 </span>
                 <span className="text-sm font-medium" style={{ color: "var(--color-text-muted)" }}>
                   per sheet
                 </span>
               </div>
               <p className="mt-1.5 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)", maxWidth: "460px" }}>
-                {FROM_PRICE_BASIS}. Your price depends on size, material, printing and quantity — we send a full quote within 24 hours.
+                {FROM_PRICE_BASIS}. Rolls, larger runs or a size we have not listed? We send a custom quote within 24 hours.
               </p>
             </div>
 

@@ -195,7 +195,8 @@ export default function CheckoutForm({ catalog }: Props) {
           </button>
           <FormSeals />
           <p className="checkout__links">
-            By placing the order you agree to our <Link href="/terms-and-conditions">terms, delivery and returns conditions</Link> and{" "}
+            By placing the order you agree to our <Link href="/terms-and-conditions">terms and conditions</Link>,{" "}
+            <Link href="/shipping-policy">shipping policy</Link>, <Link href="/returns-policy">returns policy</Link> and{" "}
             <Link href="/privacy-policy">privacy policy</Link>. Questions? Call <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE}</a> or email{" "}
             <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
           </p>

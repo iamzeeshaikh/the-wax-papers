@@ -555,11 +555,11 @@ export default function HomePage() {
           </div>
           <h3 className="text-xl font-bold mb-4">From artwork to printed sheets</h3>
           <ol className="list-decimal pl-6 space-y-2 mb-8" style={{ color: "var(--color-text-muted)" }}>
-            <li>Tell us the paper, the sheet size or roll format and the quantity. Printed runs start from 500 sheets.</li>
+            <li>Tell us the paper, the sheet size or roll format and the quantity. Plain and printed runs start from 250 sheets.</li>
             <li>Send your artwork as a PDF, AI, EPS or high-resolution PNG at 300 dpi.</li>
             <li>We lay the design out across the sheet and send you a free digital proof.</li>
             <li>Approve the proof. Nothing goes to print on food-safe paper before you do.</li>
-            <li>Standard orders are dispatched within 7 to 10 working days of approval, to anywhere in England, Scotland and Wales.</li>
+            <li>Standard orders are dispatched within 7 to 10 working days of approval, to anywhere in the UK with free tracked delivery.</li>
           </ol>
           <h3 className="text-xl font-bold mb-4">Small details that keep a print crisp</h3>
           <ul className="list-disc pl-6 space-y-2 mb-6" style={{ color: "var(--color-text-muted)" }}>

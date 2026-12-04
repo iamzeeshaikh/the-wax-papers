@@ -28,7 +28,7 @@ export const FROM_PRICE_SCHEMA = FROM_PRICE_GBP.toFixed(2);
 export const FROM_PRICE_DISPLAY = `£${FROM_PRICE_SCHEMA}`;
 
 /** What the "from" price is quoted against, shown alongside it. */
-export const FROM_PRICE_BASIS = "Plain greaseproof at 10,000 sheets";
+export const FROM_PRICE_BASIS = "Minimum order (MOQ) 250 sheets, free UK delivery";
 
 /**
  * `priceValidUntil` one year after the build, as YYYY-MM-DD.
@@ -102,6 +102,8 @@ export const FOOTER_QUICK_LINKS = [
 ];
 
 export const FOOTER_LEGAL_LINKS = [
+  { label: "Shipping Policy", href: "/shipping-policy" },
+  { label: "Returns & Refunds", href: "/returns-policy" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
 ];

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import FormSeals from "./FormSeals";
 import {
   SITE_NAME,
   SITE_EMAIL,
@@ -171,6 +172,13 @@ export default function Footer() {
               Get a Free Quote
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Guarantees + payment marks (same seals as under every order box) */}
+      <div className="py-6" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+        <div className="container-wide">
+          <FormSeals footer />
         </div>
       </div>
 
