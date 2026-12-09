@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
-import { SITE_URL, SITE_PHONE, SITE_EMAIL, SITE_ADDRESS } from "@/lib/constants";
+import { SITE_URL, SITE_PHONE, SITE_PHONE_2, SITE_EMAIL, SITE_ADDRESS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -51,12 +51,15 @@ export default function ContactPage() {
 
             <div className="space-y-6">
               {[
-                { label: "Phone", value: SITE_PHONE, href: `tel:${SITE_PHONE}` },
+                { label: "Phone", value: SITE_PHONE, href: `tel:${SITE_PHONE}`, extra: SITE_PHONE_2 },
                 { label: "Email", value: SITE_EMAIL, href: `mailto:${SITE_EMAIL}` },
               ].map((c) => (
                 <div key={c.label} className="bg-white rounded-xl p-5" style={{ boxShadow: "0 1px 6px rgba(0,0,0,0.06)" }}>
                   <p className="text-xs font-semibold uppercase tracking-widest mb-1" style={{ color: "var(--color-gold-text)" }}>{c.label}</p>
                   <a href={c.href} className="text-lg font-semibold hover:underline" style={{ color: "var(--color-charcoal)" }}>{c.value}</a>
+                  {c.extra && (
+                    <a href={`tel:${c.extra}`} className="block text-lg font-semibold hover:underline" style={{ color: "var(--color-charcoal)" }}>{c.extra}</a>
+                  )}
                 </div>
               ))}
               <div className="bg-white rounded-xl p-5" style={{ boxShadow: "0 1px 6px rgba(0,0,0,0.06)" }}>

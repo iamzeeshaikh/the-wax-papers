@@ -2,7 +2,7 @@ import ExtraFaqSection from "@/components/ExtraFaqSection";
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
 import Breadcrumb from "@/components/Breadcrumb";
-import { SITE_URL, SITE_PHONE, SITE_EMAIL } from "@/lib/constants";
+import { SITE_URL, SITE_PHONE, SITE_PHONE_2, SITE_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Get a Free Quote | Custom Wax Paper UK",
@@ -43,6 +43,8 @@ export default function GetQuotePage() {
                 <div>
                   <p className="font-semibold mb-1" style={{ color: "var(--color-charcoal)" }}>Phone</p>
                   <a href={`tel:${SITE_PHONE}`} className="hover:underline" style={{ color: "var(--color-gold-text)" }}>{SITE_PHONE}</a>
+                  <br />
+                  <a href={`tel:${SITE_PHONE_2}`} className="hover:underline" style={{ color: "var(--color-gold-text)" }}>{SITE_PHONE_2}</a>
                 </div>
                 <div>
                   <p className="font-semibold mb-1" style={{ color: "var(--color-charcoal)" }}>Email</p>

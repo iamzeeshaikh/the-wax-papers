@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { NAV_PRODUCTS, SITE_PHONE, SITE_EMAIL } from "@/lib/constants";
+import { NAV_PRODUCTS, SITE_PHONE, SITE_PHONE_2, SITE_EMAIL } from "@/lib/constants";
 import { locations } from "@/lib/locations";
 
 const TOP_NAV = [
@@ -70,6 +70,9 @@ export default function Header() {
           <div className="hidden sm:flex items-center gap-5">
             <a href={`tel:${SITE_PHONE}`} className="hover:text-white transition-colors">
               {SITE_PHONE}
+            </a>
+            <a href={`tel:${SITE_PHONE_2}`} className="hover:text-white transition-colors">
+              {SITE_PHONE_2}
             </a>
             <a href={`mailto:${SITE_EMAIL}`} className="hover:text-white transition-colors">
               {SITE_EMAIL}

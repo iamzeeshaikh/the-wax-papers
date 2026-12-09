@@ -3,6 +3,8 @@ export const SITE_DOMAIN = "thewaxpapers.co.uk";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_EMAIL = "Info@thewaxpapers.co.uk";
 export const SITE_PHONE = "+447458651107";
+/** Second line (rings in the CRM). Shown beside SITE_PHONE in visible contact spots only; schema, policies and checkout keep SITE_PHONE alone. */
+export const SITE_PHONE_2 = "+447782316823";
 export const SITE_ADDRESS = "7 Greys Court, Kingsland Grange, Warrington, United Kingdom, WA1 4SH";
 
 /**
