@@ -71,7 +71,7 @@ export default function Header() {
             <a href={`tel:${SITE_PHONE}`} className="hover:text-white transition-colors">
               {SITE_PHONE}
             </a>
-            <a href={`tel:${SITE_PHONE_2}`} className="hover:text-white transition-colors">
+            <a href={`tel:${SITE_PHONE_2}`} className="hidden md:inline hover:text-white transition-colors">
               {SITE_PHONE_2}
             </a>
             <a href={`mailto:${SITE_EMAIL}`} className="hover:text-white transition-colors">
