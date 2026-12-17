@@ -5,7 +5,6 @@ import {
   SITE_NAME,
   SITE_EMAIL,
   SITE_PHONE,
-  SITE_PHONE_2,
   SITE_ADDRESS,
   FOOTER_QUICK_LINKS,
   FOOTER_LEGAL_LINKS,
@@ -66,9 +65,6 @@ export default function Footer() {
               <p>{SITE_ADDRESS}</p>
               <p>
                 <a href={`tel:${SITE_PHONE}`} className="footer-link">{SITE_PHONE}</a>
-              </p>
-              <p>
-                <a href={`tel:${SITE_PHONE_2}`} className="footer-link">{SITE_PHONE_2}</a>
               </p>
               <p>
                 <a href={`mailto:${SITE_EMAIL}`} className="footer-link">{SITE_EMAIL}</a>

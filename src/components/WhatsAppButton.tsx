@@ -2,8 +2,8 @@
 
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 
-// The UK line, the same number SITE_PHONE displays and the same one
-// conesleeves.co.uk uses. It was pointed at the shared +1 503-461-4788 line,
+// The UK WhatsApp line. It is separate from SITE_PHONE (the call number) and
+// stays on this number. It was pointed at the shared +1 503-461-4788 line,
 // which meant a UK customer tapping WhatsApp on a UK site reached a US number
 // that was not even registered on WhatsApp at the time.
 const phone = "447458651107";

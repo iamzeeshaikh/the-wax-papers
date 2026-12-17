@@ -1,7 +1,7 @@
 "use client";
 
 import FormSeals from "./FormSeals";
-import { FROM_PRICE_DISPLAY } from "@/lib/constants";
+import { FROM_PRICE_DISPLAY, SITE_PHONE } from "@/lib/constants";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -511,7 +511,7 @@ export default function PaperConfigurator({ productName }: { productName: string
             <button type="submit" disabled={loading} className="btn-primary w-full justify-center mt-4 !py-3 !text-base">
               {loading ? "Sending…" : "Send My Spec for Pricing"}
             </button>
-            <a href="tel:+447458651107" className="btn-secondary w-full justify-center mt-3 !py-3">
+            <a href={`tel:${SITE_PHONE}`} className="btn-secondary w-full justify-center mt-3 !py-3">
               Talk to a Packaging Expert
             </a>
             <FormSeals compact />

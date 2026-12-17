@@ -2,9 +2,10 @@ export const SITE_NAME = "The Wax Papers";
 export const SITE_DOMAIN = "thewaxpapers.co.uk";
 export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_EMAIL = "Info@thewaxpapers.co.uk";
-export const SITE_PHONE = "+447458651107";
-/** Second line (rings in the CRM). Shown beside SITE_PHONE in visible contact spots only; schema and checkout keep SITE_PHONE alone. Policy pages: only beside SITE_PHONE where their text writes it (owner, 2026-12-10). */
-export const SITE_PHONE_2 = "+447782316823";
+/** The one phone number shown everywhere: text, tel: links, schema, order emails (owner, 2026-12-17). WhatsApp keeps its own number in WhatsAppButton.tsx. */
+export const SITE_PHONE = "+447782316823";
+/** The number as written inside the frozen shipping and returns policy text. Policy wording is not edited; nothing else uses this. */
+export const POLICY_PHONE = "+447458651107";
 export const SITE_ADDRESS = "7 Greys Court, Kingsland Grange, Warrington, United Kingdom, WA1 4SH";
 
 /**
