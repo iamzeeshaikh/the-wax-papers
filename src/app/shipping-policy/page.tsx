@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
-import { SITE_URL, SITE_EMAIL, SITE_PHONE, POLICY_PHONE, SITE_ADDRESS } from "@/lib/constants";
+import { SITE_URL, SITE_EMAIL, SITE_PHONE, SITE_ADDRESS } from "@/lib/constants";
 import { HANDLING_DAYS, TRANSIT_DAYS, PACK_QTY, MAX_QTY, PAYMENT_LINE } from "@/lib/order";
 
 export const metadata: Metadata = {
@@ -81,7 +81,6 @@ export default function ShippingPolicyPage() {
             <h2>Contact</h2>
             <p>
               The Wax Papers, {SITE_ADDRESS}. Email <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> or call{" "}
-              <a href={`tel:${POLICY_PHONE}`}>{POLICY_PHONE}</a> or{" "}
               <a href={`tel:${SITE_PHONE}`}>{SITE_PHONE}</a>.
             </p>
           </div>

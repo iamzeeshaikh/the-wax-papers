@@ -4,8 +4,6 @@ export const SITE_URL = `https://${SITE_DOMAIN}`;
 export const SITE_EMAIL = "Info@thewaxpapers.co.uk";
 /** The one phone number shown everywhere: text, tel: links, schema, order emails (owner, 2026-12-17). WhatsApp keeps its own number in WhatsAppButton.tsx. */
 export const SITE_PHONE = "+447782316823";
-/** The number as written inside the frozen shipping and returns policy text. Policy wording is not edited; nothing else uses this. */
-export const POLICY_PHONE = "+447458651107";
 export const SITE_ADDRESS = "7 Greys Court, Kingsland Grange, Warrington, United Kingdom, WA1 4SH";
 
 /**
